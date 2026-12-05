@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BlogSite.Abstractions/BlogSite.Abstractions.csproj" Id="e226dcbb-a84b-4afd-89d7-44f30d7f8bb1" />
+  <Project Path="BlogSite.Api/BlogSite.Api.csproj" />
+  <Project Path="BlogSite.Core/BlogSite.Core.csproj" Id="a9de860a-47a5-4a5a-bbf8-b5b1eb77b97d" />
+  <Project Path="BlogSite.Infrastructure/BlogSite.Infrastructure.csproj" Id="1105afaf-13e3-4e1e-a075-4dbc33c7c4f4" />
+  <Project Path="BlogSite.Tests/BlogSite.Tests.csproj" Id="135b1874-b9c0-458f-adef-2722fd5f2ea1" />
+</Solution>
