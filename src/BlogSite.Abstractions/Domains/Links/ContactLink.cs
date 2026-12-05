@@ -1,5 +1,3 @@
-﻿using System.Net.Mail;
+﻿namespace BlogSite.Abstractions.Domains.Links;
 
-namespace BlogSite.Abstractions.Domains.Links;
-
-public readonly union ContactLink(MailAddress, SocialsLink);
+public sealed record ContactLink(string Label, Uri ContactPath, Uri IconPath);

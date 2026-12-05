@@ -1,13 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <EnableSdkContainerDebugging>True</EnableSdkContainerDebugging>
-    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:10.0</ContainerBaseImage>
+    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:11.0</ContainerBaseImage>
     <UserSecretsId>c574be41-2bbd-4f54-aeac-ec8d56622634</UserSecretsId>
-	<WarningsAsErrors>CS8509</WarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,5 +19,14 @@
     <ProjectReference Include="..\BlogSite.Core\BlogSite.Core.csproj" />
     <ProjectReference Include="..\BlogSite.Infrastructure\BlogSite.Infrastructure.csproj" />
   </ItemGroup>
+
+	<ItemGroup Condition="'$(Configuration)' == 'Debug'">
+		<Content Include="..\..\content\**\*"
+				 Exclude="..\..\content\.git\**"
+				 Link="content\%(RecursiveDir)%(Filename)%(Extension)"
+				 CopyToOutputDirectory="PreserveNewest"
+				 CopyToPublishDirectory="PreserveNewest"
+				 Visible="false" />
+	</ItemGroup>
 
 </Project>

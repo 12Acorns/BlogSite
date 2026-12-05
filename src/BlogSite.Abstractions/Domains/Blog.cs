@@ -1,3 +1,7 @@
 ﻿namespace BlogSite.Abstractions.Domains;
 
-internal sealed record Blog(Author[] Authors, string Title, string[] Tags, Uri BlogPath);
+public sealed record Blog(
+	IReadOnlyList<Profile> Authors, 
+	string Title,
+	IReadOnlyList<string> Tags, 
+	Uri BlogPath);

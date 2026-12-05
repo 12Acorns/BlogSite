@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
   <Project Path="BlogSite.Abstractions/BlogSite.Abstractions.csproj" Id="e226dcbb-a84b-4afd-89d7-44f30d7f8bb1" />
   <Project Path="BlogSite.Api/BlogSite.Api.csproj" />
   <Project Path="BlogSite.Core/BlogSite.Core.csproj" Id="a9de860a-47a5-4a5a-bbf8-b5b1eb77b97d" />
