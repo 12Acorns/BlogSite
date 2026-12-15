@@ -15,6 +15,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BlogSite.Abstractions\BlogSite.Abstractions.csproj" />
+    <ProjectReference Include="..\BlogSite.Core\BlogSite.Core.csproj" />
+    <ProjectReference Include="..\BlogSite.Domain\BlogSite.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 

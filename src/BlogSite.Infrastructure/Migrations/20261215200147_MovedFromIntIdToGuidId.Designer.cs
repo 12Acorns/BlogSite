@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace BlogSite.Infrastructure.Migrations;
 
-[DbContext(typeof(BlogDbContext))]
+[DbContext(typeof(PostDbContext))]
 [Migration("20261215200147_MovedFromIntIdToGuidId")]
 partial class _20261215200147_MovedFromIntIdToGuidId
 {

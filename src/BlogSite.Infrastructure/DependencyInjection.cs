@@ -1,8 +1,7 @@
 ﻿using BlogSite.Abstractions.Content;
-using BlogSite.Abstractions.Content.Blog;
-using BlogSite.Infrastructure.Blogs;
 using BlogSite.Infrastructure.Content;
 using BlogSite.Infrastructure.Persistence;
+using BlogSite.Infrastructure.Posts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -25,8 +24,8 @@ public static class DependencyInjection
 						&& PathGuard.TryResolve(root, o.AssetsDirectory, out _);
 				}, "PostsDirectory and AssetsDirectory must resolve inside Content:RootPath.");
 			collection.AddSingleton<IContentSource, FileContentSource>();
-			collection.AddSingleton<IContentParser<BlogContent>, BlogContentParser>();
-			collection.AddDbContext<BlogDbContext>(ctx => {
+			collection.AddSingleton<IContentParser<PostContent>, PostContentParser>();
+			collection.AddDbContext<PostDbContext>(ctx => {
 				ctx.UseNpgsql(connectionString);
 			});
 			return collection;

@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace BlogSite.Infrastructure.Migrations;
 
-[DbContext(typeof(BlogDbContext))]
+[DbContext(typeof(PostDbContext))]
 [Migration("20261215220547_ExternalLinksNowComplexType")]
 partial class _20261215220547_ExternalLinksNowComplexType
 {

@@ -6,5 +6,5 @@ public interface IContentParser<TContent>
 	/// Parses a stream into type <typeparamref name="TContent"/>
 	/// </summary>
 	/// <remarks><paramref name="content"/> is not disposed of when method returns</remarks>
-	public ValueTask<TContent> FetchAsync(Stream content, CancellationToken cancellationToken);
+	public ValueTask<TContent?> FetchAsync(Stream content, CancellationToken cancellationToken);
 }

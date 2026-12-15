@@ -29,11 +29,11 @@ public class Program
 			app.UseHttpsRedirection();
 		}
 
-		app.MapGet("api/author/{handle}/blogs/", (string handle) => $"No blogs published by @{handle}")
+		app.MapGet("api/authors/{handle}/posts/", (string handle) => $"No posts published by @{handle}")
 			.WithName(GetBlogsEndpointName);
 
-		app.MapGet("api/author/{handle}/blogs/{blob}", (string handle, string blob) => 
-			$"Requested blog {blob} from Author @{handle}")
+		app.MapGet("api/authors/{handle}/posts/{slugOrGuid}", (string handle, string slugOrGuid) => 
+			$"Requested post '{slugOrGuid}' from Author @{handle}")
 			.WithName(GetBlogEndpointName);
 
 		app.Run();

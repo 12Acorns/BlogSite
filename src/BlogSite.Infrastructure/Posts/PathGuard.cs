@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace BlogSite.Infrastructure.Blogs;
+namespace BlogSite.Infrastructure.Posts;
 
 internal static class PathGuard
 {

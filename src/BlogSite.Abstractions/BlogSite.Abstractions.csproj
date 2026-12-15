@@ -1,13 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <Folder Include="DTOs\" />
-    <Folder Include="Common\" />
-    <Folder Include="Authors\" />
-    <Folder Include="Posts\" />
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="Markdig" Version="1.6.0" />
-    <PackageReference Include="System.Runtime.Caching" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

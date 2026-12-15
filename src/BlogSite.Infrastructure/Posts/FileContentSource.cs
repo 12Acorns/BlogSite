@@ -3,7 +3,7 @@ using BlogSite.Infrastructure.Content;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace BlogSite.Infrastructure.Blogs;
+namespace BlogSite.Infrastructure.Posts;
 
 public sealed class FileContentSource : IContentSource
 {
@@ -29,14 +29,13 @@ public sealed class FileContentSource : IContentSource
 		{
 			return new FileStream(full, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.Asynchronous | FileOptions.SequentialScan);
 		}
-		catch(Exception e) when(e is FileNotFoundException or DirectoryNotFoundException)
-		{
-			_logger.LogError(e, "Failed to fetch file from {path}", full);
-			return null;
-		}
 		catch(Exception e)
 		{
-			_logger.LogError(e, "Failed to fetch file from {path}", full);
+			_logger.LogInformation(e, "Failed to fetch file from {path}", full);
+			if(e is FileNotFoundException or DirectoryNotFoundException)
+			{
+				return null;
+			}
 			throw;
 		}
 	}

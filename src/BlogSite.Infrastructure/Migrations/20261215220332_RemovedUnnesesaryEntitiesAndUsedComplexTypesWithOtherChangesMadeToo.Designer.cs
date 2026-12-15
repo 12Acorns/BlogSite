@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace BlogSite.Infrastructure.Migrations;
 
-[DbContext(typeof(BlogDbContext))]
+[DbContext(typeof(PostDbContext))]
 [Migration("20261215220332_RemovedUnnesesaryEntitiesAndUsedComplexTypesWithOtherChangesMadeToo")]
 partial class _20261215220332_RemovedUnnesesaryEntitiesAndUsedComplexTypesWithOtherChangesMadeToo
 {

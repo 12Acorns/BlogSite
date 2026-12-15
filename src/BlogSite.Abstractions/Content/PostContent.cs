@@ -3,13 +3,13 @@ using Markdig.Extensions.Yaml;
 using System.Diagnostics.CodeAnalysis;
 using Markdig.Syntax;
 
-namespace BlogSite.Abstractions.Content.Blog;
+namespace BlogSite.Abstractions.Content;
 
-public sealed class BlogContent
+public sealed class PostContent
 {
 	private readonly MarkdownPipeline _pipeline;
 
-	public BlogContent(MarkdownDocument document, MarkdownPipeline pipeline)
+	public PostContent(MarkdownDocument document, MarkdownPipeline pipeline)
 	{
 		Document = document;
 		_pipeline = pipeline;
