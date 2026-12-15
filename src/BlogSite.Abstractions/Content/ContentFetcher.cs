@@ -2,12 +2,12 @@
 
 public abstract class ContentFetcher<TContent>
 {
-	public abstract IContentParser<TContent> ContentStore { get; }
-	public abstract IContentSource ContentDataRetrieval { get; }
+	public abstract IContentParser<TContent> ContentParser { get; }
+	public abstract IContentSource ContentSource { get; }
 
 	public async ValueTask<TContent?> Fetch(string relativePath, CancellationToken token)
 	{
-		await using var stream = ContentDataRetrieval.Fetch(relativePath);
-		return await ContentStore.FetchAsync(stream, token).ConfigureAwait(false);
+		await using var stream = ContentSource.Fetch(relativePath);
+		return await ContentParser.FetchAsync(stream, token).ConfigureAwait(false);
 	}
 }
