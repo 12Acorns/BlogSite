@@ -6,5 +6,5 @@ public interface IContentSource
 	/// Fetches data from a path provided.
 	/// </summary>
 	/// <returns>A readable stream to the file. Needs to be disposed by caller.</returns>
-	public Stream Fetch(string relativePath);
+	public Stream? Fetch(string relativePath);
 }

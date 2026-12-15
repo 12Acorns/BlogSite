@@ -5,8 +5,8 @@ namespace BlogSite.Api;
 
 public class Program
 {
-	private const string GET_BLOGS_ENDPOINT_NAME = "GetBlogs";
-	private const string GET_BLOG_ENDPOINT_NAME = "GetBlog";
+	private const string GetBlogsEndpointName = "GetBlogs";
+	private const string GetBlogEndpointName = "GetBlog";
 
 	public static void Main(string[] args)
 	{
@@ -16,12 +16,11 @@ public class Program
 			(builder.Environment.IsDevelopment() 
 			? builder.Configuration.GetConnectionString("DevelopmentConnectionString")
 			: builder.Configuration.GetConnectionString("ProductionConnectionString"))
-			?? throw new NullReferenceException("Connection string is null");
+			?? throw new InvalidOperationException("Connection string is null");
 
 		builder.Services
 			.AddBlogInfrastructure(connectionString)
-			.AddBlogCore()
-			.AddLogging();
+			.AddBlogCore();
 
 		var app = builder.Build();
 
@@ -30,12 +29,12 @@ public class Program
 			app.UseHttpsRedirection();
 		}
 
-		app.Map("/", () => "Home");
+		app.MapGet("api/author/{handle}/blogs/", (string handle) => $"No blogs published by @{handle}")
+			.WithName(GetBlogsEndpointName);
 
-		app.MapGet("/blogs", () => "No blogs")
-			.WithName(GET_BLOGS_ENDPOINT_NAME);
-
-		app.MapGet("/blogs/{blob}", (string blob) => $"Requested blog {blob}").WithName(GET_BLOG_ENDPOINT_NAME);
+		app.MapGet("api/author/{handle}/blogs/{blob}", (string handle, string blob) => 
+			$"Requested blog {blob} from Author @{handle}")
+			.WithName(GetBlogEndpointName);
 
 		app.Run();
 	}

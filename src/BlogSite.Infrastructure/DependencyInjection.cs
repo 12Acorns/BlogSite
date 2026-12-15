@@ -18,12 +18,12 @@ public static class DependencyInjection
 				.BindConfiguration(ContentOptions.SectionName)
 				.ValidateDataAnnotations()
 				.ValidateOnStart()
-				.Validate(content => 
-					Path.Combine(content.RootPath, content.PostsDirectory)
-						.StartsWith(content.RootPath, StringComparison.Ordinal) &&
-					Path.Combine(content.RootPath, content.AssetsDirectory)
-						.StartsWith(content.RootPath, StringComparison.Ordinal),
-						"Failed to validate path roots correctly to RootPath!");
+				.Validate(o =>
+				{
+					var root = Path.GetFullPath(o.RootPath, AppContext.BaseDirectory);
+					return PathGuard.TryResolve(root, o.PostsDirectory, out _)
+						&& PathGuard.TryResolve(root, o.AssetsDirectory, out _);
+				}, "PostsDirectory and AssetsDirectory must resolve inside Content:RootPath.");
 			collection.AddSingleton<IContentSource, FileContentSource>();
 			collection.AddSingleton<IContentParser<BlogContent>, BlogContentParser>();
 			collection.AddDbContext<BlogDbContext>(ctx => {

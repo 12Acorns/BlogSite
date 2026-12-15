@@ -1,5 +1,6 @@
 ﻿using BlogSite.Abstractions.Content;
 using BlogSite.Infrastructure.Content;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace BlogSite.Infrastructure.Blogs;
@@ -7,21 +8,36 @@ namespace BlogSite.Infrastructure.Blogs;
 public sealed class FileContentSource : IContentSource
 {
 	private readonly string _postsRoot;
+	private readonly ILogger<FileContentSource> _logger;
 
-	public FileContentSource(IOptions<ContentOptions> options)
+	public FileContentSource(ILogger<FileContentSource> logger, IOptions<ContentOptions> options)
 	{
 		var o = options.Value;
 		var root = Path.GetFullPath(o.RootPath, AppContext.BaseDirectory);
-		_postsRoot = Path.GetFullPath(o.PostsDirectory, root) + Path.DirectorySeparatorChar;
+		PathGuard.TryResolve(root, o.PostsDirectory, out var posts);
+		_postsRoot = posts!;
+		_logger = logger;
 	}
 
-	public Stream Fetch(string relativePath)
+	public Stream? Fetch(string relativePath)
 	{
-		var full = Path.Combine(_postsRoot, relativePath);
-		if(!full.StartsWith(_postsRoot, StringComparison.Ordinal))
+		if(!PathGuard.TryResolve(_postsRoot, relativePath, out var full))
 		{
 			throw new ArgumentException("Path escapes the posts directory.", nameof(relativePath));
 		}
-		return new FileStream(full, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.Asynchronous | FileOptions.SequentialScan);
+		try
+		{
+			return new FileStream(full, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.Asynchronous | FileOptions.SequentialScan);
+		}
+		catch(Exception e) when(e is FileNotFoundException or DirectoryNotFoundException)
+		{
+			_logger.LogError(e, "Failed to fetch file from {path}", full);
+			return null;
+		}
+		catch(Exception e)
+		{
+			_logger.LogError(e, "Failed to fetch file from {path}", full);
+			throw;
+		}
 	}
 }

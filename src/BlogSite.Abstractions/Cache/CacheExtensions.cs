@@ -3,7 +3,7 @@
 namespace BlogSite.Abstractions.Cache;
 
 // https://stackoverflow.com/a/17653980
-internal static class CacheExtensions
+public static class CacheExtensions
 {
 	private static readonly SemaphoreSlim _writeSemaphore = new(1, 1);
 	extension(ICacheManager manager)

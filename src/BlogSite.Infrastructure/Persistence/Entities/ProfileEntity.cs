@@ -1,12 +1,17 @@
-﻿namespace BlogSite.Infrastructure.Persistence.Entities;
+﻿using BlogSite.Domain.Authors;
+using BlogSite.Domain.Links;
+using System.ComponentModel.DataAnnotations;
+
+namespace BlogSite.Infrastructure.Persistence.Entities;
 
 public class ProfileEntity
 {
 	public Guid ProfileEntityId { get; set; } = Guid.CreateVersion7();
-	public string Name { get; set; } = null!;
-	public string Handle { get; set; } = null!;
-	public string Description { get; set; } = null!;
-	public ProfileIconEntity ProfileIcon { get; set; } = null!;
-	public List<PronounEntity> Pronouns { get; set; } = null!;
-	public List<ExternalLinkEntity> ExternalLinks { get; set; } = null!;
+	[MaxLength(36)] public required string Name { get; set; }
+	[MaxLength(12)] public required string Handle { get; set; }
+	[MaxLength(1500)] public string Description { get; set; } = "";
+	public required ProfileIcon ProfileIcon { get; set; }
+	public List<string> Pronouns { get; set; } = [];
+	public List<ExternalLink> ExternalLinks { get; set; } = [];
+	public List<BlogEntity> Blogs { get; set; } = [];
 }
