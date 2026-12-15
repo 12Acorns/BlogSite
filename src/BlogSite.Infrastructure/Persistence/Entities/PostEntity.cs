@@ -2,7 +2,7 @@
 
 namespace BlogSite.Infrastructure.Persistence.Entities;
 
-public class BlogEntity
+public class PostEntity
 {
 	// Intentity differs from how other entity guids' are assigned
 	// Need to know post guid beforehand during creation of post before then saving to db

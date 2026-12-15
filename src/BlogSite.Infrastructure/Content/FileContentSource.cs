@@ -1,9 +1,8 @@
 ﻿using BlogSite.Abstractions.Content;
-using BlogSite.Infrastructure.Content;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace BlogSite.Infrastructure.Posts;
+namespace BlogSite.Infrastructure.Content;
 
 public sealed class FileContentSource : IContentSource
 {

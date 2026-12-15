@@ -29,4 +29,8 @@
 		<Content Include="..\..\content\**\*" Exclude="..\..\content\.git\**" Link="content\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Endpoints\" />
+	</ItemGroup>
+
 </Project>

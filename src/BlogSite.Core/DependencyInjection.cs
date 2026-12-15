@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using BlogSite.Abstractions.Content;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BlogSite.Core;
 
@@ -8,6 +9,7 @@ public static class DependencyInjection
 	{
 		public IServiceCollection AddBlogCore()
 		{
+			collection.AddSingleton<ContentLoader<PostContent>>();
 			return collection;
 		}
 	}

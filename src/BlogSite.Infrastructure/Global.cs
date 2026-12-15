@@ -1,3 +1,3 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("BlogSite.Core")]
+[assembly: InternalsVisibleTo("BlogSite.Tests")]

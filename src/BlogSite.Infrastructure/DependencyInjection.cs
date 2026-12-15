@@ -24,8 +24,7 @@ public static class DependencyInjection
 						&& PathGuard.TryResolve(root, o.AssetsDirectory, out _);
 				}, "PostsDirectory and AssetsDirectory must resolve inside Content:RootPath.");
 			collection.AddSingleton<IContentSource, FileContentSource>();
-			collection.AddSingleton<IContentParser<PostContent?>, PostContentParser>();
-			collection.AddSingleton<ContentFetcher<PostContent?>, PostFetcher>();
+			collection.AddSingleton<IContentParser<PostContent>, PostContentParser>();
 			collection.AddDbContext<PostDbContext>(ctx => {
 				ctx.UseNpgsql(connectionString);
 			});

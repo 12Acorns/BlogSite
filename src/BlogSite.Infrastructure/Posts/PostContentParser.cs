@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BlogSite.Infrastructure.Posts;
 
-internal sealed class PostContentParser : IContentParser<PostContent?>
+internal sealed class PostContentParser : IContentParser<PostContent>
 {
 	private readonly MarkdownPipeline _pipeline;
 

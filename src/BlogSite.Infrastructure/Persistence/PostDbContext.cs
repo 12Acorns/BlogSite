@@ -8,7 +8,7 @@ internal sealed class PostDbContext : DbContext
 	public PostDbContext(DbContextOptions<PostDbContext> options) : base(options) { }
 	public PostDbContext() { }
 
-	public DbSet<BlogEntity> Blogs { get; set; }
+	public DbSet<PostEntity> Posts { get; set; }
 	public DbSet<ProfileEntity> Profiles { get; set; }
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)

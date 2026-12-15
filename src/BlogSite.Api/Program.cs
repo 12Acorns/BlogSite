@@ -5,8 +5,8 @@ namespace BlogSite.Api;
 
 public class Program
 {
-	private const string GetBlogsEndpointName = "GetBlogs";
-	private const string GetBlogEndpointName = "GetBlog";
+	private const string GetPostsEndpointName = "GetPosts";
+	private const string GetPostEndpointName = "GetPost";
 
 	public static void Main(string[] args)
 	{
@@ -30,11 +30,11 @@ public class Program
 		}
 
 		app.MapGet("api/authors/{handle}/posts/", (string handle) => $"No posts published by @{handle}")
-			.WithName(GetBlogsEndpointName);
+			.WithName(GetPostsEndpointName);
 
 		app.MapGet("api/authors/{handle}/posts/{slugOrGuid}", (string handle, string slugOrGuid) => 
 			$"Requested post '{slugOrGuid}' from Author @{handle}")
-			.WithName(GetBlogEndpointName);
+			.WithName(GetPostEndpointName);
 
 		app.Run();
 	}

@@ -12,12 +12,13 @@ public sealed record UnPublishedPost(
 	IReadOnlyList<Profile> Authors,
 	string Title,
 	string Slug,
+	DateTimeOffset LastEdited,
 	IReadOnlyList<string> Tags,
 	Uri PostPath) : Post(Authors, Title, Slug, Tags, PostPath);
 public sealed record PublishedPost(
 	IReadOnlyList<Profile> Authors,
 	string Title,
 	string Slug,
-	PublishDateInfo PublishingInfo,
+	PublishingInfo PublishingInfo,
 	IReadOnlyList<string> Tags,
 	Uri PostPath) : Post(Authors, Title, Slug, Tags, PostPath);

@@ -13,5 +13,5 @@ public class ProfileEntity
 	public required ProfileIcon ProfileIcon { get; set; }
 	public List<string> Pronouns { get; set; } = [];
 	public List<ExternalLink> ExternalLinks { get; set; } = [];
-	public List<BlogEntity> Blogs { get; set; } = [];
+	public List<PostEntity> Blogs { get; set; } = [];
 }
