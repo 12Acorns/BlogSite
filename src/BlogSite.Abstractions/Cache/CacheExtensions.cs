@@ -1,7 +1,6 @@
-﻿using BlogSite.Abstractions.Cache;
-using System.Runtime.Caching;
+﻿using System.Runtime.Caching;
 
-namespace BlogSite.Abstractions.Extensions.Cache;
+namespace BlogSite.Abstractions.Cache;
 
 // https://stackoverflow.com/a/17653980
 internal static class CacheExtensions

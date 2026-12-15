@@ -1,4 +1,4 @@
-﻿namespace BlogSite.Abstractions.Domains;
+﻿namespace BlogSite.Domain;
 
 public sealed record Pronoun(string Identifier)
 {

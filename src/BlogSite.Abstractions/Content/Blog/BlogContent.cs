@@ -1,5 +1,6 @@
 ﻿using Markdig;
 using Markdig.Extensions.Yaml;
+using System.Diagnostics.CodeAnalysis;
 using Markdig.Syntax;
 
 namespace BlogSite.Abstractions.Content.Blog;
@@ -17,7 +18,7 @@ public sealed class BlogContent
 	public MarkdownDocument Document { get; }
 
 	public string ToHtml() => Document.ToHtml(_pipeline);
-	public bool TryGetYamlFrontMatter(out YamlFrontMatterBlock? yaml)
+	public bool TryGetYamlFrontMatter([NotNullWhen(true)] out YamlFrontMatterBlock? yaml)
 	{
 		yaml = Document.Descendants<YamlFrontMatterBlock>().FirstOrDefault();
 		return yaml is not null;

@@ -1,4 +1,4 @@
-﻿namespace BlogSite.Infrastructure.Entities;
+﻿namespace BlogSite.Infrastructure.Persistence.Entities;
 
 public class BlogEntity
 {

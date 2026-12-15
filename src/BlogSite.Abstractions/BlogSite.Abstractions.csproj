@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <Folder Include="DTOs\" />
+    <Folder Include="Common\" />
+    <Folder Include="Authors\" />
+    <Folder Include="Posts\" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Markdig" Version="1.6.0" />

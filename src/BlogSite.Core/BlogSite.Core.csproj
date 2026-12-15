@@ -9,8 +9,4 @@
     <ProjectReference Include="..\BlogSite.Abstractions\BlogSite.Abstractions.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Extensions\" />
-  </ItemGroup>
-
 </Project>
