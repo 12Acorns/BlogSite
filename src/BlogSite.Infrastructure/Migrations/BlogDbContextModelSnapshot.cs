@@ -17,7 +17,7 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215223300_Changes1";
+    public override string LastMigrationId => "20261215231542_Changes2";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -28,29 +28,14 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("BlogEntityProfileEntity", b =>
+        modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.PostEntity", b =>
             {
-                b.Property<Guid>("AuthorsProfileEntityId")
+                b.Property<Guid>("PostEntityId")
                     .HasColumnType("uuid");
 
-                b.Property<Guid>("BlogsBlogEntityId")
-                    .HasColumnType("uuid");
+                b.HasKey("PostEntityId");
 
-                b.HasKey("AuthorsProfileEntityId", "BlogsBlogEntityId");
-
-                b.HasIndex("BlogsBlogEntityId");
-
-                b.ToTable("BlogEntityProfileEntity");
-            });
-
-        modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.BlogEntity", b =>
-            {
-                b.Property<Guid>("BlogEntityId")
-                    .HasColumnType("uuid");
-
-                b.HasKey("BlogEntityId");
-
-                b.ToTable("Blogs");
+                b.ToTable("Posts");
             });
 
         modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.ProfileEntity", b =>
@@ -116,7 +101,22 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Profiles");
             });
 
-        modelBuilder.Entity("BlogEntityProfileEntity", b =>
+        modelBuilder.Entity("PostEntityProfileEntity", b =>
+            {
+                b.Property<Guid>("AuthorsProfileEntityId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("BlogsPostEntityId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("AuthorsProfileEntityId", "BlogsPostEntityId");
+
+                b.HasIndex("BlogsPostEntityId");
+
+                b.ToTable("PostEntityProfileEntity");
+            });
+
+        modelBuilder.Entity("PostEntityProfileEntity", b =>
             {
                 b.HasOne("BlogSite.Infrastructure.Persistence.Entities.ProfileEntity", null)
                     .WithMany()
@@ -124,9 +124,9 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("BlogSite.Infrastructure.Persistence.Entities.BlogEntity", null)
+                b.HasOne("BlogSite.Infrastructure.Persistence.Entities.PostEntity", null)
                     .WithMany()
-                    .HasForeignKey("BlogsBlogEntityId")
+                    .HasForeignKey("BlogsPostEntityId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
