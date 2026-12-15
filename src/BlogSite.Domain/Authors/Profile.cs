@@ -4,6 +4,7 @@ namespace BlogSite.Domain;
 
 public record Profile(string Name,
 					  string Description,
+					  string Handle,
+					  ProfileIcon Icon,
 					  Pronoun[] Pronouns,
-					  SocialsLink[] SocialLinks,
-					  ContactLink[] ContactLinks);
+					  ExternalLink[] ExternalLinks);

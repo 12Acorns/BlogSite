@@ -8,6 +8,5 @@ public class ProfileEntity
 	public string Description { get; set; } = null!;
 	public ProfileIconEntity ProfileIcon { get; set; } = null!;
 	public List<PronounEntity> Pronouns { get; set; } = null!;
-	public List<ContactLinkEntity> Contacts { get; set; } = null!;
-	public List<SocialsLinkEntitiy> SocialMediaLinks { get; set; } = null!;
+	public List<ExternalLinkEntity> ExternalLinks { get; set; } = null!;
 }
