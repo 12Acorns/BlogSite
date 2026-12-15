@@ -1,8 +1,9 @@
-﻿namespace BlogSite.Infrastructure.Persistence.Entities;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace BlogSite.Infrastructure.Persistence.Entities;
 
 public class BlogEntity
 {
-	public int BlogEntityId { get; set; }
-	public Guid Reference { get; set; }
+	[DatabaseGenerated(DatabaseGeneratedOption.None)] public Guid BlogEntityId { get; set; }
 	public List<ProfileEntity> Authors { get; set; } = null!;
 }

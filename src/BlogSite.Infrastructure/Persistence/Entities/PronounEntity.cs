@@ -2,6 +2,6 @@
 
 public class PronounEntity
 {
-	public int PronounEntityId { get; set; }
+	public Guid PronounEntityId { get; set; } = Guid.CreateVersion7();
 	public string Identifier { get; set; } = null!;
 }

@@ -2,7 +2,7 @@
 
 public class ProfileEntity
 {
-	public int ProfileEntityId { get; set; }
+	public Guid ProfileEntityId { get; set; } = Guid.CreateVersion7();
 	public string Name { get; set; } = null!;
 	public string Handle { get; set; } = null!;
 	public string Description { get; set; } = null!;

@@ -2,7 +2,7 @@
 
 public class SocialsLinkEntitiy
 {
-	public int SocialsLinkEntitiyId { get; set; }
+	public Guid SocialsLinkEntitiyId { get; set; } = Guid.CreateVersion7();
 	public string DisplayName { get; set; } = null!;
 	public Uri SocialPath { get; set; } = null!;
 	public Uri IconPath { get; set; } = null!;

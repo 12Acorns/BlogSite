@@ -16,7 +16,7 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215193457_InitialCreate";
+    public override string LastMigrationId => "20261215200147_MovedFromIntIdToGuidId";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -29,13 +29,7 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.BlogEntity", b =>
             {
-                var blogEntityId = b.Property<int>("BlogEntityId")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(blogEntityId);
-
-                b.Property<Guid>("Reference")
+                b.Property<Guid>("BlogEntityId")
                     .HasColumnType("uuid");
 
                 b.HasKey("BlogEntityId");
@@ -45,11 +39,9 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.ContactLinkEntity", b =>
             {
-                var contactLinkEntityId = b.Property<int>("ContactLinkEntityId")
+                b.Property<Guid>("ContactLinkEntityId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(contactLinkEntityId);
+                    .HasColumnType("uuid");
 
                 b.Property<string>("ContactPath")
                     .IsRequired()
@@ -63,8 +55,8 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("text");
 
-                b.Property<int?>("ProfileEntityId")
-                    .HasColumnType("integer");
+                b.Property<Guid?>("ProfileEntityId")
+                    .HasColumnType("uuid");
 
                 b.HasKey("ContactLinkEntityId");
 
@@ -75,14 +67,12 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.ProfileEntity", b =>
             {
-                var profileEntityId = b.Property<int>("ProfileEntityId")
+                b.Property<Guid>("ProfileEntityId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
+                    .HasColumnType("uuid");
 
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(profileEntityId);
-
-                b.Property<int?>("BlogEntityId")
-                    .HasColumnType("integer");
+                b.Property<Guid?>("BlogEntityId")
+                    .HasColumnType("uuid");
 
                 b.Property<string>("Description")
                     .IsRequired()
@@ -96,8 +86,8 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("text");
 
-                b.Property<int>("ProfileIconEntityId")
-                    .HasColumnType("integer");
+                b.Property<Guid>("ProfileIconEntityId")
+                    .HasColumnType("uuid");
 
                 b.HasKey("ProfileEntityId");
 
@@ -110,11 +100,9 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.ProfileIconEntity", b =>
             {
-                var profileIconEntityId = b.Property<int>("ProfileIconEntityId")
+                b.Property<Guid>("ProfileIconEntityId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(profileIconEntityId);
+                    .HasColumnType("uuid");
 
                 b.Property<string>("IconPath")
                     .IsRequired()
@@ -127,18 +115,16 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.PronounEntity", b =>
             {
-                var pronounEntityId = b.Property<int>("PronounEntityId")
+                b.Property<Guid>("PronounEntityId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(pronounEntityId);
+                    .HasColumnType("uuid");
 
                 b.Property<string>("Identifier")
                     .IsRequired()
                     .HasColumnType("text");
 
-                b.Property<int?>("ProfileEntityId")
-                    .HasColumnType("integer");
+                b.Property<Guid?>("ProfileEntityId")
+                    .HasColumnType("uuid");
 
                 b.HasKey("PronounEntityId");
 
@@ -149,11 +135,9 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("BlogSite.Infrastructure.Persistence.Entities.SocialsLinkEntitiy", b =>
             {
-                var socialsLinkEntitiyId = b.Property<int>("SocialsLinkEntitiyId")
+                b.Property<Guid>("SocialsLinkEntitiyId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(socialsLinkEntitiyId);
+                    .HasColumnType("uuid");
 
                 b.Property<string>("DisplayName")
                     .IsRequired()
@@ -163,8 +147,8 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("text");
 
-                b.Property<int?>("ProfileEntityId")
-                    .HasColumnType("integer");
+                b.Property<Guid?>("ProfileEntityId")
+                    .HasColumnType("uuid");
 
                 b.Property<string>("SocialPath")
                     .IsRequired()

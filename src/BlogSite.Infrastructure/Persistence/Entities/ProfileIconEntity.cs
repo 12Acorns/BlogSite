@@ -2,6 +2,6 @@
 
 public class ProfileIconEntity
 {
-	public int ProfileIconEntityId { get; set; }
+	public Guid ProfileIconEntityId { get; set; } = Guid.CreateVersion7();
 	public Uri IconPath { get; set; } = null!;
 }
